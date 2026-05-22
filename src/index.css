@@ -1,20 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
 :root {
-  /* Pastel Tetradic Color Harmony */
-  --color-bg: #F9FAFB; /* Very soft off-white for negative space */
-  --color-pink: #FFD1DC;
-  --color-mint: #D1FFEB;
-  --color-blue: #D1E8FF;
-  --color-peach: #FFE8D1;
+  /* Cute Antigravity Color Harmony */
+  --color-bg: #F5E6E8; /* Soft blush pink */
+  --color-pink: #FFFBF0; /* Cream */
+  --color-mint: #C9D9D3; /* Sage green */
+  --color-blue: #D4AF37; /* Gold */
+  --color-peach: #FFFFFF;
   
-  --color-text-main: #1A1A1A; /* Strong contrast for Swiss minimalism */
-  --color-text-muted: #6B7280;
+  --color-text-main: #332C2D; /* Softer dark text for romantic aesthetic */
+  --color-text-muted: #8A7F82;
 
   /* Typography */
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
 }
 
 * {
@@ -25,11 +25,19 @@
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-bg);
+  background: linear-gradient(135deg, var(--color-bg) 0%, #FFF3F6 25%, #F0FFF9 50%, #F0F7FF 75%, var(--color-bg) 100%);
+  background-size: 400% 400%;
+  animation: weightlessGradient 40s ease-in-out infinite;
   color: var(--color-text-main);
   overflow: hidden; /* Anti-gravity floating space, no scrolling */
   width: 100vw;
   height: 100vh;
+}
+
+@keyframes weightlessGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 #root {
@@ -53,11 +61,19 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  font-size: 2rem;
 }
+
+h2 { font-weight: 600; }
+h3 { font-weight: 500; }
+h4, h5, h6 { font-weight: 400; }
 
 p {
   line-height: 1.6;
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: 0.03em;
 }

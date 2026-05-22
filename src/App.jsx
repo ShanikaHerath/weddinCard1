@@ -1,11 +1,11 @@
 import React from 'react';
-import { AntiGravityField } from './components/AntiGravityField';
+import { Field } from './components/Field';
 import { HeroText } from './components/HeroText';
 
 function App() {
   return (
     <>
-      <AntiGravityField count={45} />
+      <Field count={45} />
       <HeroText />
     </>
   );
