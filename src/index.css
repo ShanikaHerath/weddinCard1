@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+:root {
+  /* Pastel Tetradic Color Harmony */
+  --color-bg: #F9FAFB; /* Very soft off-white for negative space */
+  --color-pink: #FFD1DC;
+  --color-mint: #D1FFEB;
+  --color-blue: #D1E8FF;
+  --color-peach: #FFE8D1;
+  
+  --color-text-main: #1A1A1A; /* Strong contrast for Swiss minimalism */
+  --color-text-muted: #6B7280;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  overflow: hidden; /* Anti-gravity floating space, no scrolling */
+  width: 100vw;
+  height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Swiss Layout Utilities */
+.swiss-container {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  padding: 5vw;
+  pointer-events: none; /* Let clicks pass to background if needed, though mostly for text */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+p {
+  line-height: 1.6;
+}
