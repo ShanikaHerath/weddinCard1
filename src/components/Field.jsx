@@ -1,12 +1,11 @@
 import React, { useMemo, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
-const COLORS = ['#D4AF37', '#FFFBF0', '#C9D9D3', '#FFFFFF'];
-const EMOJIS = ['✨', '🌸', '💕', '💍', '🥂'];
-const SHAPES = ['circle', 'emoji', 'sparkle', 'heart'];
+const COLORS = ['#D4AF37', '#F3E5AB', '#DAA520'];
+const EMOJIS = ['✨', '❖', '✧', '✦'];
+const SHAPES = ['circle', 'emoji', 'sparkle'];
 
 const Particle = ({ delay, duration, startX, startY, color, size, shape, rotation, blur, opacity, nonLinearX, nonLinearY, emoji }) => {
-  const isHeart = shape === 'heart';
   const isEmoji = shape === 'emoji';
   const isSparkle = shape === 'sparkle';
   
@@ -25,6 +24,7 @@ const Particle = ({ delay, duration, startX, startY, color, size, shape, rotatio
         pointerEvents: 'auto',
         cursor: 'default',
         fontSize: isEmoji ? `${size}px` : 'inherit',
+        color: color,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -32,9 +32,8 @@ const Particle = ({ delay, duration, startX, startY, color, size, shape, rotatio
       animate={{
         y: nonLinearY,
         x: nonLinearX,
-        rotateZ: [rotation, rotation + 360],
-        rotateX: [0, 180, 360],
-        opacity: [opacity * 0.4, opacity, opacity * 0.4], // Opacity breathing / sparkling
+        rotateZ: [rotation, rotation + 180],
+        opacity: [opacity * 0.3, opacity, opacity * 0.3], // Slow, elegant breathing
       }}
       transition={{
         duration: duration,
@@ -42,24 +41,19 @@ const Particle = ({ delay, duration, startX, startY, color, size, shape, rotatio
         ease: 'easeInOut',
         delay: delay,
         opacity: {
-          duration: duration * 0.3, // breathe faster than it floats
+          duration: duration * 0.5,
           repeat: Infinity,
           ease: 'easeInOut',
           delay: delay,
         }
       }}
       whileHover={{
-        y: '-50vh', // Gravity inversion: shoot upwards on hover
-        scale: 1.2,
-        transition: { duration: 0.8, ease: 'easeOut' }
+        scale: 1.5,
+        opacity: 1,
+        transition: { duration: 1.5, ease: 'easeOut' }
       }}
     >
       {isEmoji && emoji}
-      {isHeart && (
-        <svg viewBox="0 0 32 32" fill={color} style={{ width: size, height: size }}>
-          <path d="M16 28.72l-1.45-1.3C9.4 22.8 6 19.71 6 15.93c0-3.08 2.42-5.5 5.5-5.5 1.74 0 3.41.81 4.5 2.09A6.015 6.015 0 0120.5 10.43c3.08 0 5.5 2.42 5.5 5.5 0 3.78-3.4 6.87-8.55 11.49L16 28.72z" />
-        </svg>
-      )}
       {isSparkle && (
         <svg viewBox="0 0 32 32" fill={color} style={{ width: size, height: size }}>
           <path d="M16 0l2.5 13.5L32 16l-13.5 2.5L16 32l-2.5-13.5L0 16l13.5-2.5L16 0z" />
@@ -69,15 +63,14 @@ const Particle = ({ delay, duration, startX, startY, color, size, shape, rotatio
   );
 };
 
-export const Field = ({ count = 30 }) => {
-  const [vh, setVh] = useState(1000); // Default fallback
+export const Field = ({ count = 25 }) => {
+  const [vh, setVh] = useState(1000);
   const [responsiveCount, setResponsiveCount] = useState(count);
 
   useEffect(() => {
     const handleResize = () => {
       setVh(window.innerHeight);
-      // Responsive Gravity: Scale down intensity on mobile
-      setResponsiveCount(window.innerWidth < 768 ? Math.floor(count * 0.5) : count);
+      setResponsiveCount(window.innerWidth < 768 ? Math.floor(count * 0.6) : count);
     };
     
     handleResize(); // Init
@@ -87,26 +80,25 @@ export const Field = ({ count = 30 }) => {
 
   const particles = useMemo(() => {
     return Array.from({ length: responsiveCount }).map((_, i) => {
-      // Layered Depth Illusion (Z-mapping)
       const z = Math.random(); 
       
-      const size = 10 + (z * 30); // 10px to 40px
-      const duration = 40 - (z * 25); // 40s (slow, far) to 15s (fast, near)
-      const blur = (1 - z) * 3; // 3px blur (far) to 0px blur (near)
-      const opacity = 0.4 + (z * 0.5); // 0.4 to 0.9
+      const size = 5 + (z * 15); // Smaller, more subtle particles 5px to 20px
+      const duration = 60 - (z * 30); // Very slow: 60s to 30s
+      const blur = (1 - z) * 2; // subtle blur
+      const opacity = 0.2 + (z * 0.4); // 0.2 to 0.6
       
       const startX = Math.random() * 100;
       const startY = 100 + Math.random() * 20;
 
-      // Organic, non-linear paths with occasional pauses
-      const xOffset1 = (Math.random() - 0.5) * 80;
-      const xOffset2 = (Math.random() - 0.5) * 120;
+      // Very subtle horizontal drift, mainly moving up slowly
+      const xOffset1 = (Math.random() - 0.5) * 20;
+      const xOffset2 = (Math.random() - 0.5) * 40;
       const nonLinearX = [0, xOffset1, xOffset1, xOffset2, 0];
-      const nonLinearY = [0, -vh * 0.4, -vh * 0.45, -vh * 0.8, -vh * 1.5]; // Slight pause
+      const nonLinearY = [0, -vh * 0.5, -vh * 1.0, -vh * 1.5];
 
       return {
         id: i,
-        delay: Math.random() * -40,
+        delay: Math.random() * -60,
         duration,
         startX,
         startY,
@@ -125,8 +117,6 @@ export const Field = ({ count = 30 }) => {
 
   return (
     <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', overflow: 'hidden', pointerEvents: 'none' }}>
-      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3) 0%, transparent 100%)' }} />
-      {/* Enable pointer events only on particles wrapper so they can be hovered */}
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'auto' }}>
         {particles.map(p => (
           <Particle key={p.id} {...p} />
@@ -135,3 +125,4 @@ export const Field = ({ count = 30 }) => {
     </div>
   );
 };
+

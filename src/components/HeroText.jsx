@@ -1,120 +1,105 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const FloatingText = ({ text, delayOffset = 0 }) => {
-  return (
-    <span style={{ display: 'inline-block' }}>
-      {text.split('').map((char, index) => (
-        <motion.span
-          key={index}
-          style={{ display: 'inline-block', whiteSpace: 'pre' }}
-          animate={{
-            y: [0, -10 - Math.random() * 10, 0],
-            rotateZ: [0, (Math.random() - 0.5) * 6, 0], // Subtle Tilt
-          }}
-          transition={{
-            duration: 6 + Math.random() * 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: delayOffset + Math.random() * 2, // Non-linear delay
-          }}
-          whileHover={{
-            y: -40, // Interactive Gravity Inversion
-            rotateZ: 0,
-            scale: 1.1,
-            color: 'var(--color-pink)',
-            transition: { duration: 0.4, ease: 'easeOut' }
-          }}
-        >
-          {char}
-        </motion.span>
-      ))}
-    </span>
-  );
-};
-
 export const HeroText = () => {
   return (
-    <div className="swiss-container">
-      {/* Swiss grid is 12 cols, we span parts of it asymmetrically */}
-      
-      {/* Top Left: Date/Location */}
-      <motion.div 
-        style={{ gridColumn: '1 / span 3', gridRow: '1', pointerEvents: 'auto' }}
-        initial={{ opacity: 0, y: 20 }}
+    <div className="wedding-container">
+      {/* Corner Ornaments */}
+      <div className="corner-tl"></div>
+      <div className="corner-tr"></div>
+      <div className="corner-bl"></div>
+      <div className="corner-br"></div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+        style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', pointerEvents: 'auto' }}
       >
-        <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-          whileHover={{ y: -20, transition: { duration: 0.3 } }}
+        <motion.p 
+          style={{ fontSize: '1rem', color: 'var(--color-gold)', textTransform: 'uppercase', letterSpacing: '0.2em' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 1.5 }}
         >
-          <p style={{ textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 700, fontFamily: 'var(--font-display)' }}>
-            October 24, 2026
-          </p>
-          <p style={{ color: 'var(--color-text-muted)', marginTop: '4px', fontWeight: 400 }}>
-            Zurich, Switzerland
-          </p>
-        </motion.div>
-      </motion.div>
+          Ayubowan
+        </motion.p>
+        
+        <motion.div 
+          className="divider"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ delay: 1, duration: 1 }}
+        ></motion.div>
 
-      {/* Center/Right: Main Names (Hero) */}
-      <motion.div 
-        style={{ gridColumn: '5 / span 8', gridRow: '2', marginTop: '10vh', pointerEvents: 'auto' }}
-        initial={{ opacity: 0, x: -40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1, duration: 1.5, ease: [0.16, 1, 0.3, 1] }} // smooth ease out
-      >
-        <motion.div
-          animate={{ y: [0, -15, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2.5 }}
+        <motion.p
+          style={{ marginTop: '1rem', fontSize: '1.1rem' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 1.5 }}
         >
-          <h1 style={{ letterSpacing: '0.05em', margin: 0, lineHeight: 1.1, fontWeight: 700 }}>
-            <FloatingText text="ELARA" delayOffset={0} />
-          </h1>
-          <h1 style={{ letterSpacing: '0.05em', margin: 0, lineHeight: 1.1, color: 'var(--color-text-muted)', fontWeight: 700 }}>
-            <FloatingText text="& JULIAN" delayOffset={1} />
-          </h1>
-        </motion.div>
-      </motion.div>
+          Together with their families
+        </motion.p>
 
-      {/* Bottom Right: Invitation Note */}
-      <motion.div 
-        style={{ gridColumn: '9 / span 4', gridRow: '3', marginTop: '20vh', alignSelf: 'end', pointerEvents: 'auto' }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 1 }}
-      >
         <motion.div
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-          whileHover={{ y: -25, transition: { duration: 0.4 } }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 2, duration: 2, ease: "easeOut" }}
         >
-          <p style={{ fontWeight: 400, lineHeight: 1.5 }}>
-            Join us as we celebrate love, suspended in time and drifting into our new beginning.
-          </p>
-          <motion.button 
-            style={{
-              marginTop: '2rem',
-              padding: '1rem 2rem',
-              background: 'var(--color-blue)', // Gold
-              color: '#FFFFFF',
-              border: 'none',
-              borderRadius: '9999px',
-              fontFamily: 'var(--font-body)', // Poppins
-              fontSize: '1rem',
-              fontWeight: 500,
-              cursor: 'pointer',
-              boxShadow: '0 4px 14px rgba(212, 175, 55, 0.3)',
-            }}
-            whileHover={{ y: -10, scale: 1.05, boxShadow: '0 8px 20px rgba(212, 175, 55, 0.5)' }}
-            whileTap={{ scale: 0.95 }}
-          >
-            RSVP
-          </motion.button>
+          <h1 className="script-text">
+            Elara & Julian
+          </h1>
         </motion.div>
+
+        <motion.p
+          style={{ marginBottom: '1.5rem', fontSize: '1.1rem', maxWidth: '80%', margin: '0 auto 2rem' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 3, duration: 1.5 }}
+        >
+          Joyfully invite you to share in their happiness as they unite in marriage.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 4, duration: 1.5 }}
+        >
+          <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>OCTOBER 24, 2026</h3>
+          <p style={{ fontSize: '1rem', color: 'var(--color-cream)', opacity: 0.8 }}>Colombo, Sri Lanka</p>
+        </motion.div>
+
+        <motion.button 
+          style={{
+            marginTop: '3rem',
+            padding: '0.8rem 2.5rem',
+            background: 'transparent',
+            color: 'var(--color-gold)',
+            border: '2px solid var(--color-gold)',
+            borderRadius: '0', // Traditional sharp edges
+            fontFamily: 'var(--font-display)',
+            fontSize: '1rem',
+            fontWeight: 600,
+            letterSpacing: '0.1em',
+            cursor: 'pointer',
+            textTransform: 'uppercase',
+            position: 'relative',
+            overflow: 'hidden',
+          }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 5, duration: 1 }}
+          whileHover={{ 
+            backgroundColor: 'var(--color-gold)', 
+            color: 'var(--color-maroon)',
+            boxShadow: '0 0 15px rgba(212, 175, 55, 0.5)'
+          }}
+          whileTap={{ scale: 0.98 }}
+        >
+          RSVP
+        </motion.button>
       </motion.div>
     </div>
   );
 };
+
