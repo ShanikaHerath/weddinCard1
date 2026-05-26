@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Clock, MapPin, Shirt, CalendarDays } from 'lucide-react';
+import { Clock, MapPin, Shirt } from 'lucide-react';
 
 export const DetailsPage = () => {
   const containerVariants = {
