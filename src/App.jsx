@@ -44,35 +44,90 @@ function App() {
           <div style={{ 
             position: 'absolute', 
             bottom: '2rem', 
-            width: '100%', 
+            left: '2rem',
+            width: 'calc(100% - 4rem)',
             display: 'flex', 
-            justifyContent: 'center', 
-            gap: '2rem',
+            justifyContent: 'space-between', 
+            alignItems: 'center',
             pointerEvents: 'auto',
             zIndex: 20
           }}>
-            {currentPage > 0 && (
-              <motion.button 
-                onClick={prevPage}
-                whileHover={{ scale: 1.1, color: 'var(--color-cream)' }}
-                whileTap={{ scale: 0.9 }}
-                style={{ background: 'none', border: 'none', color: 'var(--color-gold)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
-              >
-                <ChevronLeft size={32} />
-              </motion.button>
-            )}
-            
-            {/* Show next button only if we are not on the RSVP summary page (page 3) */}
-            {currentPage < 3 && (
-              <motion.button 
-                onClick={nextPage}
-                whileHover={{ scale: 1.1, color: 'var(--color-cream)' }}
-                whileTap={{ scale: 0.9 }}
-                style={{ background: 'none', border: 'none', color: 'var(--color-gold)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
-              >
-                <ChevronRight size={32} />
-              </motion.button>
-            )}
+            {/* Left Button Container */}
+            <div style={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-start' }}>
+              {currentPage > 0 && (
+                <motion.button 
+                  onClick={prevPage}
+                  whileHover={{ scale: 1.05, color: 'var(--color-cream)' }}
+                  whileTap={{ scale: 0.95 }}
+                  style={{ 
+                    background: 'none', 
+                    border: 'none', 
+                    color: 'var(--color-gold)', 
+                    cursor: 'pointer', 
+                    display: 'flex', 
+                    alignItems: 'center',
+                    gap: '0.3rem',
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '0.8rem',
+                    letterSpacing: '0.05em',
+                    textTransform: 'uppercase',
+                    padding: '0.5rem 0'
+                  }}
+                >
+                  <ChevronLeft size={16} />
+                  <span>{currentPage === 1 ? 'Greeting' : currentPage === 2 ? 'Cover' : 'Details'}</span>
+                </motion.button>
+              )}
+            </div>
+
+            {/* Page indicator dots */}
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              {[0, 1, 2, 3].map((idx) => (
+                <motion.button
+                  key={idx}
+                  onClick={() => setCurrentPage(idx)}
+                  style={{
+                    width: idx === currentPage ? '10px' : '8px',
+                    height: idx === currentPage ? '10px' : '8px',
+                    borderRadius: '50%',
+                    border: 'none',
+                    backgroundColor: idx === currentPage ? 'var(--color-gold)' : 'rgba(212, 175, 55, 0.3)',
+                    cursor: 'pointer',
+                    padding: 0,
+                    transition: 'background-color 0.3s, transform 0.3s'
+                  }}
+                  whileHover={{ scale: 1.3 }}
+                />
+              ))}
+            </div>
+
+            {/* Right Button Container */}
+            <div style={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
+              {currentPage < 4 && (
+                <motion.button 
+                  onClick={currentPage === 3 ? () => setCurrentPage(4) : nextPage}
+                  whileHover={{ scale: 1.05, color: 'var(--color-cream)' }}
+                  whileTap={{ scale: 0.95 }}
+                  style={{ 
+                    background: 'none', 
+                    border: 'none', 
+                    color: 'var(--color-gold)', 
+                    cursor: 'pointer', 
+                    display: 'flex', 
+                    alignItems: 'center',
+                    gap: '0.3rem',
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '0.8rem',
+                    letterSpacing: '0.05em',
+                    textTransform: 'uppercase',
+                    padding: '0.5rem 0'
+                  }}
+                >
+                  <span>{currentPage === 0 ? 'Enter' : currentPage === 1 ? 'Details' : currentPage === 2 ? 'RSVP' : 'RSVP Form'}</span>
+                  <ChevronRight size={16} />
+                </motion.button>
+              )}
+            </div>
           </div>
         )}
       </div>
