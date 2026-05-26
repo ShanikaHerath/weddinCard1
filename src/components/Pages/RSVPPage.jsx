@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-export const RSVPPage = () => {
+export const RSVPPage = ({ onRsvpClick }) => {
   return (
     <motion.div
       initial={{ opacity: 0, x: 50 }}
@@ -28,6 +28,7 @@ export const RSVPPage = () => {
       ></motion.div>
 
       <motion.button 
+        onClick={onRsvpClick}
         style={{
           marginTop: '2rem',
           padding: '1rem 3rem',
